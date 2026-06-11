@@ -280,6 +280,69 @@
             margin-left: -0.3rem;
         }
 
+        /* Uitzondering-vinkje (vroegboek) */
+        .exception-toggle {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1rem 1.25rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .exception-toggle label {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            cursor: pointer;
+        }
+
+        .exception-toggle input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-top: 0.15rem;
+            accent-color: var(--e-global-color-secondary);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .exception-toggle .toggle-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .exception-toggle .toggle-title {
+            font-weight: 600;
+            color: var(--e-global-color-primary);
+            font-size: 1rem;
+        }
+
+        .exception-toggle .toggle-sub {
+            color: #64748B;
+            font-size: 0.85rem;
+            margin-top: 0.2rem;
+            line-height: 1.4;
+        }
+
+        .toggle-status {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            padding: 0.1rem 0.45rem;
+            border-radius: 10px;
+            margin-left: 0.4rem;
+            background: #FEE2E2;
+            color: #B91C1C;
+            vertical-align: middle;
+        }
+
+        .toggle-status.active {
+            background: rgba(16, 185, 129, 0.15);
+            color: #047857;
+        }
+
         /* Kassaticket Paneel (Rechts) */
         .receipt-panel {
             position: sticky;
@@ -367,7 +430,8 @@
             color: white;
         }
 
-        .item-total-excl {
+        /* Lijntotaal: het prominente bedrag is incl. btw */
+        .item-total-incl {
             font-weight: 600;
             font-size: 1.1rem;
             color: white;
@@ -430,7 +494,7 @@
             margin-bottom: 0.6rem;
         }
 
-        /* Footer per item: prijs incl. btw */
+        /* Footer per item: prijs excl. btw als detail */
         .item-vat {
             display: flex;
             justify-content: space-between;
@@ -442,9 +506,9 @@
         }
 
         .item-vat-total {
-            color: white;
-            font-weight: 600;
-            font-size: 0.95rem;
+            color: #CBD5E1;
+            font-weight: 500;
+            font-size: 0.9rem;
         }
 
         .bonus-line {
@@ -479,19 +543,7 @@
             font-weight: 600;
         }
 
-        .total-row.subtotal-excl {
-            color: white;
-            font-weight: 600;
-            padding-top: 0.8rem;
-            border-top: 1px solid var(--receipt-border);
-            margin-top: 0.4rem;
-        }
-
-        .total-row.vat-row {
-            color: #94A3B8;
-            font-size: 0.95rem;
-        }
-
+        /* Eindbedrag incl. btw = prominent */
         .total-row.final-total {
             margin-top: 1rem;
             padding-top: 1rem;
@@ -508,6 +560,16 @@
             font-weight: 500;
             color: #94A3B8;
             margin-top: 0.15rem;
+        }
+
+        /* btw-uitsplitsing onder het eindbedrag, als detail */
+        .total-row.vat-breakdown {
+            color: #94A3B8;
+            font-size: 0.9rem;
+            margin-bottom: 0.4rem;
+        }
+        .total-row.vat-breakdown:first-of-type {
+            margin-top: 0.6rem;
         }
 
         /* CTA Knop */
@@ -559,15 +621,227 @@
                 top: 0;
             }
         }
+
+        /* ===== Tabbladen ===== */
+        .app-tabs {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.75rem 2rem 0.5rem;
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .tab-btn {
+            font-family: var(--e-global-typography-primary-font-family);
+            font-weight: 600;
+            font-size: 1.05rem;
+            padding: 0.85rem 1.75rem;
+            border: 2px solid var(--border);
+            background: #fff;
+            color: var(--e-global-color-primary);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+        }
+
+        .tab-btn:hover {
+            border-color: var(--e-global-color-secondary);
+            color: var(--e-global-color-secondary);
+        }
+
+        .tab-btn.active {
+            background: var(--e-global-color-secondary);
+            border-color: var(--e-global-color-secondary);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(38, 99, 235, 0.28);
+        }
+
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; }
+
+        /* ===== Offerte-simulatie ===== */
+        .offerte-wrap {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .offerte-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .offerte-totals {
+            position: static;
+            margin-top: 2rem;
+        }
+
+        .pct-input {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-weight: 600;
+            color: var(--e-global-color-primary);
+        }
+
+        /* Offerte-document: kolommen Omschrijving / Aandeel / Bedrag */
+        .offerte-doc-head {
+            display: grid;
+            grid-template-columns: 1fr 96px 165px;
+            column-gap: 1rem;
+            padding-bottom: 0.7rem;
+            border-bottom: 2px solid var(--border);
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #94A3B8;
+        }
+        .offerte-doc-head .h-share { text-align: center; }
+        .offerte-doc-head .h-bedrag { text-align: right; }
+
+        .offerte-row {
+            display: grid;
+            grid-template-columns: 1fr 96px 165px;
+            grid-template-areas:
+                "desc   share  bedrag"
+                "slider slider bedrag";
+            column-gap: 1rem;
+            row-gap: 0.55rem;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .offerte-desc {
+            grid-area: desc;
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--e-global-color-primary);
+            line-height: 1.3;
+        }
+
+        .offerte-share {
+            grid-area: share;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.2rem;
+        }
+        .offerte-share .cat-pct {
+            width: 56px;
+            padding: 0.35rem 0.4rem;
+            text-align: right;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-family: var(--e-global-typography-text-font-family);
+            color: var(--e-global-color-primary);
+            background: var(--e-global-color-light);
+        }
+        .offerte-share .cat-pct:focus {
+            outline: none;
+            border-color: var(--e-global-color-secondary);
+            background: #fff;
+        }
+        .offerte-share .pct-sign { color: #64748B; font-weight: 600; font-size: 0.9rem; }
+
+        .offerte-bedrag {
+            grid-area: bedrag;
+            text-align: right;
+            white-space: nowrap;
+        }
+        .cat-incl {
+            display: block;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--e-global-color-primary);
+        }
+        .cat-excl {
+            display: block;
+            font-size: 0.78rem;
+            color: #64748B;
+            margin-top: 0.1rem;
+        }
+
+        /* Subtiele aandeel-schuifbalk onder elke regel */
+        .offerte-row .cat-slider {
+            grid-area: slider;
+            width: 100%;
+            height: 4px;
+            accent-color: #CBD5E1;
+            opacity: 0.8;
+            cursor: pointer;
+        }
+        .offerte-row .cat-slider:hover {
+            accent-color: var(--e-global-color-3e69260);
+            opacity: 1;
+        }
+
+        .offerte-total {
+            display: grid;
+            grid-template-columns: 1fr 96px 165px;
+            column-gap: 1rem;
+            align-items: center;
+            padding: 1rem 0 0.2rem;
+            margin-top: 0.2rem;
+            border-top: 2px solid #CBD5E1;
+        }
+        .offerte-total .t-desc {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--e-global-color-primary);
+        }
+        .offerte-total .t-share {
+            text-align: center;
+            font-weight: 700;
+            color: var(--e-global-color-primary);
+        }
+        .offerte-total .t-bedrag { text-align: right; white-space: nowrap; }
+        .offerte-total .t-incl {
+            display: block;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--e-global-color-secondary);
+        }
+        .offerte-total .t-excl {
+            display: block;
+            font-size: 0.78rem;
+            color: #64748B;
+            margin-top: 0.1rem;
+        }
+
+        .cat-sum {
+            margin-top: 1.2rem;
+            padding: 0.7rem 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .cat-sum.ok { background: rgba(16, 185, 129, 0.12); color: #047857; }
+        .cat-sum.warn { background: rgba(245, 158, 11, 0.12); color: #B45309; }
+
+        @media (max-width: 1100px) {
+            .offerte-grid { grid-template-columns: 1fr; gap: 2rem; }
+        }
     </style>
 </head>
 <body>
 
+<div class="app-tabs">
+    <button class="tab-btn active" data-tab="simulator">Prijssimulator</button>
+    <button class="tab-btn" data-tab="offerte">Offerte-simulatie</button>
+</div>
+
+<div id="tab-simulator" class="tab-panel active">
 <div class="container">
     <div class="config-panel">
         <div class="header">
             <h1>Configureer je pakket</h1>
-            <p>Bereken direct de investering voor jouw school. Kortingen worden automatisch toegepast. Alle prijzen zijn weergegeven excl. en incl. 6% btw.</p>
+            <p>Bereken direct de investering voor jouw school. Kortingen worden automatisch toegepast. De getoonde prijzen zijn incl. 6% btw; de btw-uitsplitsing staat als detail in het overzicht.</p>
         </div>
 
         <div class="input-group">
@@ -615,7 +889,7 @@
                         <li>Certificaten</li>
                         <li>Voeg modules toe op maat van de school</li>
                         <li>Onboardingwebinar</li>
-                        <li>5% Vroegboekkorting</li>
+                        <li class="early-bird-feature">5% Vroegboekkorting</li>
                     </ul>
                 </div>
 
@@ -626,7 +900,7 @@
                         <li>Certificaten</li>
                         <li>Voeg modules toe op maat van de school</li>
                         <li>Onboardingwebinar</li>
-                        <li>5% Vroegboekkorting</li>
+                        <li class="early-bird-feature">5% Vroegboekkorting</li>
                         <li class="feature-highlight">+ 10% Extra Korting</li>
                         <li class="feature-highlight">+ Fysieke opstart</li>
                     </ul>
@@ -646,12 +920,22 @@
                 </div>
             </div>
         </div>
+
+        <div class="exception-toggle">
+            <label>
+                <input type="checkbox" id="earlyBirdToggle">
+                <span class="toggle-text">
+                    <span class="toggle-title">Vroegboekkorting toepassen <span class="toggle-status" id="earlyBirdStatus">verlopen</span></span>
+                    <span class="toggle-sub">De vroegboekactie liep t.e.m. 15 mei 2026 en staat daarom standaard uit. Vink aan om de korting (5%, of 10% Gouden Combo bij grote bestellingen) bij uitzondering toch toe te passen op de volledige bestelling.</span>
+                </span>
+            </label>
+        </div>
     </div>
 
     <div class="receipt-panel">
         <div class="receipt-header">
             <h2>Besteloverzicht</h2>
-            <div class="vat-note">Alle prijzen excl. en incl. 6% btw</div>
+            <div class="vat-note">Bedragen incl. 6% btw · excl.-btw en btw-bedrag als detail</div>
         </div>
 
         <div class="badges-container" id="badgesContainer"></div>
@@ -669,21 +953,115 @@
                 <span>Totale korting</span>
                 <span id="totalSavings">- € 0,00</span>
             </div>
-            <div class="total-row subtotal-excl">
-                <span>Totaal excl. btw</span>
-                <span id="totalExcl">€ 0,00</span>
-            </div>
-            <div class="total-row vat-row">
-                <span>Btw (6%)</span>
-                <span id="vatAmount">€ 0,00</span>
-            </div>
             <div class="total-row final-total">
                 <span class="label">Totaal incl. btw <small>(eindbedrag)</small></span>
                 <span id="finalTotal">€ 0,00</span>
             </div>
+            <div class="total-row vat-breakdown">
+                <span>waarvan excl. btw</span>
+                <span id="totalExcl">€ 0,00</span>
+            </div>
+            <div class="total-row vat-breakdown">
+                <span>waarvan btw (6%)</span>
+                <span id="vatAmount">€ 0,00</span>
+            </div>
         </div>
 
         <button class="cta-btn" onclick="alert('Dit is een demo. In productie zou dit naar de offerte-flow gaan!')">Vraag offerte aan</button>
+    </div>
+</div>
+</div><!-- /tab-simulator -->
+
+<div id="tab-offerte" class="tab-panel">
+    <div class="offerte-wrap">
+        <div class="header">
+            <h1>Offerte-simulatie</h1>
+            <p>Bereken de TEACHR-investering en verdeel het totaal over de offerte-categorieën. Bedragen incl. en excl. 6% btw.</p>
+        </div>
+
+        <div class="offerte-grid">
+            <div class="offerte-left">
+                <div class="input-group">
+                    <h2>1. Basisgegevens</h2>
+                    <p class="section-desc">Aantal leerkrachten, prijs per leerkracht (incl. btw) en een eventuele korting.</p>
+
+                    <div class="input-row">
+                        <div class="input-label">
+                            <span class="input-title">Aantal leerkrachten</span>
+                        </div>
+                        <input type="number" id="offTeachers" min="0" value="0" placeholder="0">
+                    </div>
+
+                    <div class="input-row">
+                        <div class="input-label">
+                            <span class="input-title">Prijs per leerkracht</span>
+                            <span class="input-price">incl. 6% btw</span>
+                        </div>
+                        <input type="number" id="offPrice" min="0" step="0.01" value="39">
+                    </div>
+
+                    <div class="input-row">
+                        <div class="input-label">
+                            <span class="input-title">Kortingspercentage</span>
+                            <span class="input-price">op het totaal</span>
+                        </div>
+                        <div class="pct-input">
+                            <input type="number" id="offDiscount" min="0" max="100" step="0.5" value="0">
+                            <span>%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="receipt-panel offerte-totals">
+                    <div class="receipt-header">
+                        <h2>Totaal</h2>
+                        <div class="vat-note">Incl. 6% btw, met btw-detail</div>
+                    </div>
+                    <div class="receipt-totals">
+                        <div class="total-row">
+                            <span>Bruto (incl. btw)</span>
+                            <span id="offGross">€ 0,00</span>
+                        </div>
+                        <div class="total-row discount-row" id="offDiscountRow" style="display:none;">
+                            <span>Korting</span>
+                            <span id="offDiscountAmt">- € 0,00</span>
+                        </div>
+                        <div class="total-row final-total">
+                            <span class="label">Totaal incl. btw</span>
+                            <span id="offTotalIncl">€ 0,00</span>
+                        </div>
+                        <div class="total-row vat-breakdown">
+                            <span>waarvan excl. btw</span>
+                            <span id="offTotalExcl">€ 0,00</span>
+                        </div>
+                        <div class="total-row vat-breakdown">
+                            <span>waarvan btw (6%)</span>
+                            <span id="offVat">€ 0,00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-group offerte-breakdown">
+                <h2>2. Verdeling over categorieën</h2>
+                <p class="section-desc">Pas het aandeel per categorie aan via het percentageveld of de fijne schuifbalk eronder. Samen vormen ze 100%.</p>
+                <div class="offerte-doc-head">
+                    <span class="h-desc">Omschrijving</span>
+                    <span class="h-share">Aandeel</span>
+                    <span class="h-bedrag">Bedrag</span>
+                </div>
+                <div id="offCategories"></div>
+                <div class="offerte-total">
+                    <span class="t-desc">Totaal</span>
+                    <span class="t-share" id="offTotalSharePct">100%</span>
+                    <span class="t-bedrag">
+                        <span class="t-incl" id="offDocTotalIncl">€ 0,00</span>
+                        <span class="t-excl" id="offDocTotalExcl">€ 0,00 excl. btw</span>
+                    </span>
+                </div>
+                <div class="cat-sum ok" id="offCatSum">Som van de percentages: 100% — sluitende verdeling ✓</div>
+            </div>
+        </div>
     </div>
 </div>
 
@@ -691,15 +1069,16 @@
     // --- 1. Constanten & Basisprijzen ---
     const VAT_RATE = 0.06; // Verlaagd btw-tarief 6% (onderwijsmateriaal)
 
-    // Bruto-prijzen incl. btw (zoals gecommuniceerd op de website)
+    // Bruto-prijzen incl. btw (zoals gecommuniceerd op de website).
+    // Dit is de grondslag waarop alles wordt getoond.
     const PRICES_INCL = {
         single: 15.50,
         combi: 25.00,
         teacher: 39.00
     };
 
-    // Netto-prijzen excl. btw (afgeleid). Berekeningen werken op excl.-basis;
-    // de btw wordt aan het einde toegevoegd voor het eindbedrag.
+    // Netto-prijzen excl. btw (afgeleid). Intern rekenen we op excl.-basis
+    // en tonen we het incl.-bedrag; de btw-uitsplitsing volgt als detail.
     const PRICES = {
         single: PRICES_INCL.single / (1 + VAT_RATE),
         combi: PRICES_INCL.combi / (1 + VAT_RATE),
@@ -727,17 +1106,22 @@
         earlyBirdPct: 10
     };
     const STANDARD_EARLY_BIRD_PCT = 5;
-    const FORMULA_EXTRA_DISCOUNT_PCT = 10; // Voor School + Scholengroep
+    const FORMULA_EXTRA_DISCOUNT_PCT = 10; // Voor formule "Volledige School"
 
-    // Scholengroep heeft een onderhandeld vast tarief — geen kortingen.
+    // Scholengroep heeft een onderhandeld vast tarief i.p.v. gestapelde kortingen.
     const SCHOLENGROEP_PRICE_INCL = 29.00;
+
+    // Vroegboekkorting (early bird) liep t.e.m. deze datum. Daarna staat ze
+    // standaard uit; via het vinkje kan ze bij uitzondering toch worden toegepast.
+    const EARLY_BIRD_DEADLINE = new Date('2026-05-15T23:59:59');
 
     // --- 2. Status Variabelen ---
     let state = {
         qtySingle: 0,
         qtyCombi: 0,
         qtyTeacher: 0,
-        selectedFormula: 1 // 1=Team, 2=School, 3=Scholengroep
+        selectedFormula: 1, // 1=Team, 2=School, 3=Scholengroep
+        earlyBirdEnabled: false // standaard uit (actie verlopen); zie init op basis van datum
     };
 
     // Formatter voor Valuta
@@ -750,6 +1134,9 @@
         teacher: document.getElementById('qtyTeacher')
     };
     const formulaCards = document.querySelectorAll('.formula-card');
+    const earlyBirdToggle = document.getElementById('earlyBirdToggle');
+    const earlyBirdStatus = document.getElementById('earlyBirdStatus');
+    const earlyBirdFeatures = document.querySelectorAll('.early-bird-feature');
     const dom = {
         lines: document.getElementById('receiptLines'),
         badges: document.getElementById('badgesContainer'),
@@ -781,12 +1168,23 @@
         });
     });
 
+    earlyBirdToggle.addEventListener('change', (e) => {
+        state.earlyBirdEnabled = e.target.checked;
+        calculateAndRender();
+    });
+
     // --- 5. Hulp-functies ---
     function getVolumeDiscountPct(volumeScore) {
         for (const tier of VOLUME_TIERS) {
             if (volumeScore >= tier.threshold) return tier.pct;
         }
         return 0;
+    }
+
+    // Toon altijd incl. btw, met excl. als kleine sub-vermelding
+    function priceLabelIncl(inclAmount) {
+        const exclAmount = inclAmount / (1 + VAT_RATE);
+        return `${currency.format(inclAmount)} incl. btw <small>· ${currency.format(exclAmount)} excl. btw</small>`;
     }
 
     function resetReceipt() {
@@ -801,40 +1199,41 @@
 
     /**
      * Genereert HTML voor één productlijn op het ticket.
-     * Toont per stuk en lijntotaal INCL. btw (zoals klant ze herkent),
-     * met inline kortingstags. De excl.-prijs staat onderaan elke regel.
+     *
+     * Werkt met een LIJSTPRIJS (normale prijs) en een EFFECTIEVE prijs (na
+     * korting of vast tarief), beide per stuk en excl. btw. Het prominente
+     * bedrag is steeds incl. btw; de excl.-prijs staat als detail onderaan.
+     *
+     * @param {string} productKey
+     * @param {number} qty
+     * @param {number} listUnitExcl       lijstprijs per stuk, excl. btw
+     * @param {number} effectiveUnitExcl  effectieve prijs per stuk, excl. btw
+     * @param {Array<{text:string, style?:string}>} tags  korting-/tarief-labels
      */
-    function renderLine(productKey, qty, basePrice, appliedDiscounts) {
+    function renderLine(productKey, qty, listUnitExcl, effectiveUnitExcl, tags) {
         if (qty === 0) return '';
 
-        const totalDiscountPct = appliedDiscounts.reduce((sum, d) => sum + d.pct, 0);
-        const savedPerItem = basePrice * (totalDiscountPct / 100);
-        const newPricePerItem = basePrice - savedPerItem;
-        const lineTotalExcl = newPricePerItem * qty;
+        const listUnitIncl = listUnitExcl * (1 + VAT_RATE);
+        const effUnitIncl = effectiveUnitExcl * (1 + VAT_RATE);
+        const hasDiscount = effectiveUnitExcl < listUnitExcl - 1e-9;
+
+        const lineTotalExcl = effectiveUnitExcl * qty;
         const lineTotalIncl = lineTotalExcl * (1 + VAT_RATE);
-        const lineSavingsExcl = savedPerItem * qty;
-        const lineSavingsIncl = lineSavingsExcl * (1 + VAT_RATE);
+        const lineSavingsIncl = (listUnitExcl - effectiveUnitExcl) * qty * (1 + VAT_RATE);
 
-        // Incl.-versies voor de zichtbare per-stuk weergave
-        const basePriceIncl = basePrice * (1 + VAT_RATE);
-        const newPricePerItemIncl = newPricePerItem * (1 + VAT_RATE);
-
-        // Discount-tags inline
-        const discountTagsHTML = appliedDiscounts.length > 0
+        const discountTagsHTML = tags.length > 0
             ? `<div class="item-discounts">
-                ${appliedDiscounts.map(d =>
-                    `<span class="discount-tag ${d.style || ''}">−${d.pct}% ${d.label}</span>`
-                ).join('')}
+                ${tags.map(t => `<span class="discount-tag ${t.style || ''}">${t.text}</span>`).join('')}
               </div>`
             : '';
 
-        // Per stuk weergave (incl. btw)
-        const unitHTML = totalDiscountPct > 0
-            ? `<span class="price-strike">${currency.format(basePriceIncl)}</span>
-               <span class="price-new">${currency.format(newPricePerItemIncl)}</span> / stuk incl. btw`
-            : `<span class="price-new">${currency.format(basePriceIncl)}</span> / stuk incl. btw`;
+        // Per stuk weergave (incl. btw is leidend)
+        const unitHTML = hasDiscount
+            ? `<span class="price-strike">${currency.format(listUnitIncl)}</span>
+               <span class="price-new">${currency.format(effUnitIncl)}</span> / stuk incl. btw`
+            : `<span class="price-new">${currency.format(listUnitIncl)}</span> / stuk incl. btw`;
 
-        const savedHTML = lineSavingsIncl > 0
+        const savedHTML = lineSavingsIncl > 0.005
             ? `<div class="item-saved">Je bespaart: ${currency.format(lineSavingsIncl)} incl. btw</div>`
             : '';
 
@@ -842,13 +1241,13 @@
             <div class="receipt-item">
                 <div class="item-top">
                     <span class="item-name">${qty}× ${PRODUCT_LABELS[productKey]}</span>
-                    <span class="item-total-excl">${currency.format(lineTotalIncl)}</span>
+                    <span class="item-total-incl">${currency.format(lineTotalIncl)}</span>
                 </div>
                 <div class="item-unit">${unitHTML}</div>
                 ${discountTagsHTML}
                 ${savedHTML}
                 <div class="item-vat">
-                    <span>excl. 6% btw</span>
+                    <span>waarvan excl. 6% btw</span>
                     <span class="item-vat-total">${currency.format(lineTotalExcl)}</span>
                 </div>
             </div>
@@ -863,94 +1262,94 @@
 
         // Werk de TEACHR input-label altijd bij, ook bij lege state
         if (isScholengroep) {
-            const teacherPriceExclScholengroep = SCHOLENGROEP_PRICE_INCL / (1 + VAT_RATE);
             dom.teacherPriceLabel.innerHTML =
-                `€ 29,00 incl. btw <small>· ${currency.format(teacherPriceExclScholengroep)} excl. btw</small> / leerkracht ` +
-                `<small style="color: var(--teachr-accent-dark); font-weight:600;">· Scholengroepstarief</small>`;
+                priceLabelIncl(SCHOLENGROEP_PRICE_INCL) +
+                ` / leerkracht <small style="color: var(--teachr-accent-dark); font-weight:600;">· Scholengroepstarief</small>`;
         } else {
             dom.teacherPriceLabel.innerHTML =
-                `€ 39,00 incl. btw <small>· € 36,79 excl. btw</small> / leerkracht`;
+                priceLabelIncl(PRICES_INCL.teacher) + ` / leerkracht`;
         }
+
+        // Toon de 'Vroegboekkorting'-vermelding op de formulekaarten enkel
+        // wanneer de korting daadwerkelijk actief is (vinkje aan).
+        earlyBirdFeatures.forEach(el => {
+            el.style.display = state.earlyBirdEnabled ? '' : 'none';
+        });
 
         if (totalItemsOrdered === 0) {
             resetReceipt();
             return;
         }
 
-        // --- A. Kortingen bepalen ---
+        // --- A. Kortingspercentages bepalen ---
 
-        // 1. Volumescore (alleen op lespakketten — onafhankelijk van formule)
+        // 1. Volumescore (alleen op lespakketten — combi telt dubbel)
         const volumeScore = qtySingle + (qtyCombi * 2);
         const volumeDiscountPct = getVolumeDiscountPct(volumeScore);
 
-        // 2. Vroegboek- of Gouden Combo-korting (op alles, behalve TEACHR bij scholengroep)
-        const isGoldenCombo =
+        // 2. Vroegboek- of Gouden Combo-korting.
+        //    Actie verlopen → standaard uit; enkel actief als het vinkje aan staat.
+        //    (Gouden Combo = de verhoogde vroegboek en valt dus onder hetzelfde vinkje.)
+        const earlyBirdEnabled = state.earlyBirdEnabled;
+        const isGoldenCombo = earlyBirdEnabled &&
             volumeScore >= GOLDEN_COMBO.minVolumeScore &&
             qtyTeacher >= GOLDEN_COMBO.minTeachers;
-        const earlyBirdPct = isGoldenCombo
-            ? GOLDEN_COMBO.earlyBirdPct
-            : STANDARD_EARLY_BIRD_PCT;
+        const earlyBirdPct = !earlyBirdEnabled
+            ? 0
+            : (isGoldenCombo ? GOLDEN_COMBO.earlyBirdPct : STANDARD_EARLY_BIRD_PCT);
 
-        // 3. Formulekorting:
-        //    - Volledige School: 10% korting op TEACHR
-        //    - Scholengroep: GEEN korting (vaste prijs van € 29,00 incl. btw)
-        //    - Team: geen extra korting
+        // 3. Formulekorting (alleen "Volledige School": +10% op TEACHR)
         const formulaDiscountPct =
             selectedFormula === 2 ? FORMULA_EXTRA_DISCOUNT_PCT : 0;
 
-        // 4. Effectieve TEACHR-prijs (excl. btw) op basis van formule
-        const teacherPriceExcl = isScholengroep
-            ? SCHOLENGROEP_PRICE_INCL / (1 + VAT_RATE)
-            : PRICES.teacher;
+        // --- B. Korting-tags per producttype (additieve stapeling) ---
+        const earlyBirdTag = isGoldenCombo
+            ? { text: `−${GOLDEN_COMBO.earlyBirdPct}% Gouden Combo`, style: 'golden' }
+            : { text: `−${STANDARD_EARLY_BIRD_PCT}% Vroegboek`, style: '' };
 
-        // --- B. Korting-arrays per producttype ---
-        const earlyBirdDiscount = isGoldenCombo
-            ? { pct: earlyBirdPct, label: 'Gouden Combo', style: 'golden' }
-            : { pct: earlyBirdPct, label: 'Vroegboek' };
+        // Lespakketten: (vroegboek/gouden combo indien actief) + volume
+        const lessonPct = earlyBirdPct + volumeDiscountPct;
+        const lessonTags = [];
+        if (earlyBirdEnabled) lessonTags.push({ ...earlyBirdTag });
+        if (volumeDiscountPct > 0) {
+            lessonTags.push({ text: `−${volumeDiscountPct}% Volume`, style: 'volume' });
+        }
 
-        const lessonDiscounts = [];
-        const teacherDiscounts = [];
-
-        if (totalItemsOrdered > 0) {
-            lessonDiscounts.push({ ...earlyBirdDiscount });
-            // TEACHR krijgt GEEN vroegboek/gouden combo bij scholengroep
-            if (!isScholengroep) {
-                teacherDiscounts.push({ ...earlyBirdDiscount });
+        // Leerkrachten: afhankelijk van de formule
+        const teacherListExcl = PRICES.teacher; // lijstprijs blijft € 39 excl.
+        let teacherEffExcl;
+        let teacherTags;
+        if (isScholengroep) {
+            // Vast onderhandeld tarief; geen gestapelde kortingen.
+            // De waarde t.o.v. de lijstprijs maken we wél zichtbaar.
+            teacherEffExcl = SCHOLENGROEP_PRICE_INCL / (1 + VAT_RATE);
+            teacherTags = [{ text: 'Scholengroeptarief', style: 'golden' }];
+        } else {
+            const teacherPct = earlyBirdPct + formulaDiscountPct;
+            teacherEffExcl = teacherListExcl * (1 - teacherPct / 100);
+            teacherTags = [];
+            if (earlyBirdEnabled) teacherTags.push({ ...earlyBirdTag });
+            if (formulaDiscountPct > 0) {
+                teacherTags.push({ text: `−${formulaDiscountPct}% Formule`, style: '' });
             }
         }
-        if (volumeDiscountPct > 0) {
-            lessonDiscounts.push({
-                pct: volumeDiscountPct,
-                label: 'Volume',
-                style: 'volume'
-            });
-        }
-        if (formulaDiscountPct > 0) {
-            teacherDiscounts.push({
-                pct: formulaDiscountPct,
-                label: 'Formule'
-            });
-        }
 
-        // --- C. Lijnen renderen + totalen verzamelen ---
-        let receiptHTML = '';
-        let totalBaseSum = 0;
-        let totalDiscountedSum = 0;
-
+        // --- C. Lijnen renderen + totalen verzamelen (excl.-basis) ---
         const lines = [
-            { key: 'single', qty: qtySingle, price: PRICES.single, discounts: lessonDiscounts },
-            { key: 'combi', qty: qtyCombi, price: PRICES.combi, discounts: lessonDiscounts },
-            { key: 'teacher', qty: qtyTeacher, price: teacherPriceExcl, discounts: teacherDiscounts }
+            { key: 'single', qty: qtySingle, listExcl: PRICES.single, effExcl: PRICES.single * (1 - lessonPct / 100), tags: lessonTags },
+            { key: 'combi', qty: qtyCombi, listExcl: PRICES.combi, effExcl: PRICES.combi * (1 - lessonPct / 100), tags: lessonTags },
+            { key: 'teacher', qty: qtyTeacher, listExcl: teacherListExcl, effExcl: teacherEffExcl, tags: teacherTags }
         ];
+
+        let receiptHTML = '';
+        let totalListExcl = 0;   // som lijstprijs (normale prijs), excl. btw
+        let totalEffExcl = 0;    // som effectieve prijs (na korting), excl. btw
 
         lines.forEach(line => {
             if (line.qty === 0) return;
-            const totalPct = line.discounts.reduce((s, d) => s + d.pct, 0);
-            const baseLine = line.qty * line.price;
-            const discountedLine = baseLine * (1 - totalPct / 100);
-            totalBaseSum += baseLine;
-            totalDiscountedSum += discountedLine;
-            receiptHTML += renderLine(line.key, line.qty, line.price, line.discounts);
+            totalListExcl += line.qty * line.listExcl;
+            totalEffExcl += line.qty * line.effExcl;
+            receiptHTML += renderLine(line.key, line.qty, line.listExcl, line.effExcl, line.tags);
         });
 
         // --- D. Bonus-lijnen (formulevoordelen) ---
@@ -965,10 +1364,12 @@
 
         // --- E. Badges (samenvatting van actieve kortingen / tarieven) ---
         let badgesHTML = '';
-        if (isGoldenCombo) {
-            badgesHTML += `<div class="badge golden">🌟 ${earlyBirdPct}% Gouden Combo actief!</div>`;
-        } else {
-            badgesHTML += `<div class="badge">🕒 ${earlyBirdPct}% Vroegboekkorting</div>`;
+        if (earlyBirdEnabled) {
+            if (isGoldenCombo) {
+                badgesHTML += `<div class="badge golden">🌟 ${GOLDEN_COMBO.earlyBirdPct}% Gouden Combo actief!</div>`;
+            } else {
+                badgesHTML += `<div class="badge">🕒 ${STANDARD_EARLY_BIRD_PCT}% Vroegboekkorting</div>`;
+            }
         }
         if (volumeDiscountPct > 0) {
             badgesHTML += `<div class="badge volume">📦 ${volumeDiscountPct}% Volumekorting</div>`;
@@ -981,28 +1382,210 @@
             }
         }
 
-        // --- F. Eindbedragen berekenen ---
-        const totalSavings = totalBaseSum - totalDiscountedSum;
-        const totalExcl = totalDiscountedSum;
-        const vatAmount = totalExcl * VAT_RATE;
-        const totalIncl = totalExcl + vatAmount;
+        // --- F. Eindbedragen (incl. btw is leidend; excl. + btw als detail) ---
+        const totalListIncl = totalListExcl * (1 + VAT_RATE);
+        const totalEffIncl = totalEffExcl * (1 + VAT_RATE);
+        const totalSavingsIncl = totalListIncl - totalEffIncl;
+        const vatAmount = totalEffExcl * VAT_RATE;
 
         // --- G. DOM updaten ---
         dom.badges.innerHTML = badgesHTML;
         dom.lines.innerHTML = receiptHTML;
-        dom.subtotal.textContent = currency.format(totalBaseSum);
-        dom.savings.textContent = `- ${currency.format(totalSavings)}`;
-        dom.totalExcl.textContent = currency.format(totalExcl);
+        dom.subtotal.textContent = currency.format(totalListIncl);
+        dom.savings.textContent = `- ${currency.format(totalSavingsIncl)}`;
+        dom.finalTotal.textContent = currency.format(totalEffIncl);
+        dom.totalExcl.textContent = currency.format(totalEffExcl);
         dom.vatAmount.textContent = currency.format(vatAmount);
-        dom.finalTotal.textContent = currency.format(totalIncl);
     }
+
+    // ============================================================
+    //  OFFERTE-SIMULATIE (tweede tabblad)
+    // ============================================================
+
+    // Tabbladen wisselen
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            tabButtons.forEach(b => b.classList.remove('active'));
+            tabPanels.forEach(p => p.classList.remove('active'));
+            btn.classList.add('active');
+            const panel = document.getElementById('tab-' + btn.dataset.tab);
+            if (panel) panel.classList.add('active');
+        });
+    });
+
+    // Standaard-categorieën met hun verdeelpercentage (samen 100%)
+    const offerteCategories = [
+        { name: 'Digitale scan', pct: 45 },
+        { name: 'Bootcamp directieteam', pct: 20 },
+        { name: 'Bootcamp lerarenteam', pct: 25 },
+        { name: 'Toegang tot het leeraanbod TEACHR', pct: 10 }
+    ];
+
+    let offerteState = {
+        teachers: 0,
+        pricePerTeacherIncl: 39,
+        discountPct: 0
+    };
+
+    const offDom = {
+        teachers: document.getElementById('offTeachers'),
+        price: document.getElementById('offPrice'),
+        discount: document.getElementById('offDiscount'),
+        gross: document.getElementById('offGross'),
+        discountRow: document.getElementById('offDiscountRow'),
+        discountAmt: document.getElementById('offDiscountAmt'),
+        totalIncl: document.getElementById('offTotalIncl'),
+        totalExcl: document.getElementById('offTotalExcl'),
+        vat: document.getElementById('offVat'),
+        docTotalIncl: document.getElementById('offDocTotalIncl'),
+        docTotalExcl: document.getElementById('offDocTotalExcl'),
+        totalSharePct: document.getElementById('offTotalSharePct'),
+        categories: document.getElementById('offCategories'),
+        catSum: document.getElementById('offCatSum')
+    };
+
+    const clampPct = (v) => Math.max(0, Math.min(100, v));
+
+    // Totaalbedragen afleiden uit aantal leerkrachten × prijs incl. − korting.
+    // Verdeling gebeurt op het excl.-btw-totaal; incl. wordt prominent getoond.
+    function getOfferteTotals() {
+        const grossIncl = offerteState.teachers * offerteState.pricePerTeacherIncl;
+        const netIncl = grossIncl * (1 - offerteState.discountPct / 100);
+        const netExcl = netIncl / (1 + VAT_RATE);
+        return {
+            grossIncl,
+            netIncl,
+            netExcl,
+            discountIncl: grossIncl - netIncl,
+            vat: netIncl - netExcl
+        };
+    }
+
+    // Bouwt de categorie-rijen één keer op en koppelt slider ↔ getalveld.
+    function buildOfferteCategories() {
+        offDom.categories.innerHTML = offerteCategories.map((c, i) => `
+            <div class="offerte-row">
+                <span class="offerte-desc">${c.name}</span>
+                <span class="offerte-share">
+                    <input type="number" min="0" max="100" step="1" value="${c.pct}" data-cat="${i}" class="cat-pct" aria-label="${c.name} percentage">
+                    <span class="pct-sign">%</span>
+                </span>
+                <span class="offerte-bedrag">
+                    <span class="cat-incl" data-incl="${i}">${currency.format(0)}</span>
+                    <span class="cat-excl" data-excl="${i}">${currency.format(0)} excl. btw</span>
+                </span>
+                <input type="range" min="0" max="100" step="1" value="${c.pct}" data-cat="${i}" class="cat-slider" aria-label="${c.name} aandeel">
+            </div>
+        `).join('');
+
+        offDom.categories.querySelectorAll('.cat-slider').forEach(sl => {
+            sl.addEventListener('input', (e) => {
+                const i = parseInt(e.target.dataset.cat);
+                const v = clampPct(parseInt(e.target.value) || 0);
+                offerteCategories[i].pct = v;
+                const num = offDom.categories.querySelector(`.cat-pct[data-cat="${i}"]`);
+                if (num) num.value = v;
+                updateOfferteAmounts();
+            });
+        });
+
+        offDom.categories.querySelectorAll('.cat-pct').forEach(num => {
+            num.addEventListener('input', (e) => {
+                const i = parseInt(e.target.dataset.cat);
+                const raw = parseInt(e.target.value);
+                const v = isNaN(raw) ? 0 : clampPct(raw);
+                if (!isNaN(raw) && (raw < 0 || raw > 100)) e.target.value = v;
+                offerteCategories[i].pct = v;
+                const sl = offDom.categories.querySelector(`.cat-slider[data-cat="${i}"]`);
+                if (sl) sl.value = v;
+                updateOfferteAmounts();
+            });
+        });
+    }
+
+    // Werkt enkel de bedragen + som-indicator bij (sliders blijven staan).
+    function updateOfferteAmounts() {
+        const t = getOfferteTotals();
+
+        offDom.gross.textContent = currency.format(t.grossIncl);
+        offDom.discountAmt.textContent = '- ' + currency.format(t.discountIncl);
+        offDom.discountRow.style.display = t.discountIncl > 0.005 ? '' : 'none';
+        offDom.totalIncl.textContent = currency.format(t.netIncl);
+        offDom.totalExcl.textContent = currency.format(t.netExcl);
+        offDom.vat.textContent = currency.format(t.vat);
+
+        let sumPct = 0;
+        offerteCategories.forEach((c, i) => {
+            sumPct += c.pct;
+            const inclEl = offDom.categories.querySelector(`[data-incl="${i}"]`);
+            const exclEl = offDom.categories.querySelector(`[data-excl="${i}"]`);
+            if (inclEl) inclEl.textContent = currency.format(t.netIncl * c.pct / 100);
+            if (exclEl) exclEl.textContent = currency.format(t.netExcl * c.pct / 100) + ' excl. btw';
+        });
+
+        const rounded = Math.round(sumPct * 100) / 100;
+
+        offDom.docTotalIncl.textContent = currency.format(t.netIncl);
+        offDom.docTotalExcl.textContent = currency.format(t.netExcl) + ' excl. btw';
+        offDom.totalSharePct.textContent = rounded + '%';
+
+        if (rounded === 100) {
+            offDom.catSum.className = 'cat-sum ok';
+            offDom.catSum.textContent = `Som van de percentages: ${rounded}% — sluitende verdeling ✓`;
+        } else {
+            offDom.catSum.className = 'cat-sum warn';
+            offDom.catSum.textContent = `Som van de percentages: ${rounded}% — pas aan tot exact 100% voor een sluitende verdeling.`;
+        }
+    }
+
+    offDom.teachers.addEventListener('input', (e) => {
+        let v = parseInt(e.target.value) || 0;
+        if (v < 0) { v = 0; e.target.value = 0; }
+        offerteState.teachers = v;
+        updateOfferteAmounts();
+    });
+
+    offDom.price.addEventListener('input', (e) => {
+        let v = parseFloat(e.target.value) || 0;
+        if (v < 0) { v = 0; e.target.value = 0; }
+        offerteState.pricePerTeacherIncl = v;
+        updateOfferteAmounts();
+    });
+
+    offDom.discount.addEventListener('input', (e) => {
+        const raw = parseFloat(e.target.value);
+        const v = isNaN(raw) ? 0 : clampPct(raw);
+        if (!isNaN(raw) && (raw < 0 || raw > 100)) e.target.value = v;
+        offerteState.discountPct = v;
+        updateOfferteAmounts();
+    });
+
+    buildOfferteCategories();
 
     // Initialiseer (voor browsers die inputwaarden vasthouden bij soft-refresh)
     window.addEventListener('DOMContentLoaded', () => {
         state.qtySingle = parseInt(inputs.single.value) || 0;
         state.qtyCombi = parseInt(inputs.combi.value) || 0;
         state.qtyTeacher = parseInt(inputs.teacher.value) || 0;
+
+        // Vroegboek standaard aan/uit op basis van de deadline (nu verlopen → uit).
+        const earlyBirdActiveByDefault = new Date() <= EARLY_BIRD_DEADLINE;
+        earlyBirdToggle.checked = earlyBirdActiveByDefault;
+        state.earlyBirdEnabled = earlyBirdActiveByDefault;
+        if (earlyBirdActiveByDefault) {
+            earlyBirdStatus.textContent = 'actief';
+            earlyBirdStatus.classList.add('active');
+        }
+
         calculateAndRender();
+
+        // Offerte-tab initialiseren
+        offerteState.teachers = parseInt(offDom.teachers.value) || 0;
+        offerteState.pricePerTeacherIncl = parseFloat(offDom.price.value) || 0;
+        offerteState.discountPct = clampPct(parseFloat(offDom.discount.value) || 0);
+        updateOfferteAmounts();
     });
 </script>
 
